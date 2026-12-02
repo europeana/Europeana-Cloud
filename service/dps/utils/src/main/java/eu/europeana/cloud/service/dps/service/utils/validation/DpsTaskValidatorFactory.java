@@ -18,6 +18,7 @@ public final class DpsTaskValidatorFactory {
   static final String LINK_CHECKING_TASK_WITH_DATASETS = "linkcheck_topology";
   public static final String DEPUBLICATION_TASK = "depublication_topology";
   static final String MEDIA_TOPOLOGY_TASK_WITH_DATASETS = "media_topology";
+  static final String DATASET_ADMINISTRATION_TASK_WITH_DATASETS = "dataset_administration_dataset_urls";
 
   private static final Map<String, DpsTaskValidator> taskValidatorMap = buildTaskValidatorMap();
 
@@ -89,6 +90,12 @@ public final class DpsTaskValidatorFactory {
     taskValidatorMap.put(MEDIA_TOPOLOGY_TASK_WITH_DATASETS, new DpsTaskValidator("DataSet validator for Media Topology")
         .withDefinedMCSInput()
         .withDefinedMCSOutput() );
+
+    taskValidatorMap.put(DATASET_ADMINISTRATION_TASK_WITH_DATASETS, new DpsTaskValidator("DataSet validator for Dataset Administration")
+            .withDefinedMCSInput()
+            .withDefinedMCSOutput()
+            .withParameter(PluginParameterKeys.METIS_DATASET_ID)
+    );
 
     return taskValidatorMap;
   }
