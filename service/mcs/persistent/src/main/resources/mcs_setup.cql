@@ -55,20 +55,11 @@ CREATE TABLE representation_versions_v2 (
                                             PRIMARY KEY (cloud_id, schema_id, version_id)
 );
 
-CREATE TABLE datasets_buckets (
-    provider_id varchar,
-    dataset_id varchar,
-    bucket_id timeuuid,
-    rows_count counter,
-    PRIMARY KEY (provider_id, dataset_id, bucket_id)
-) WITH comment='Keep track of number of rows in a bucket for provider and dataset';
-
 CREATE TABLE files_content (
     fileName varchar,
     data blob,
     PRIMARY KEY (fileName)
 );
-
 
 CREATE TABLE files_content_v2 (
                                md5 uuid,
