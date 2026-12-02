@@ -10,7 +10,7 @@ CREATE TABLE data_sets (
 	PRIMARY KEY (provider_id, dataset_id)
 );
 
-CREATE TABLE data_set_assignments_by_data_set (
+CREATE TABLE data_set_assignments_by_data_set_v2 (
   provider_dataset_id varchar, /* concatenation: provider_id | dataset_id */
   bucket_id timeuuid,
   cloud_id varchar,
@@ -21,26 +21,12 @@ CREATE TABLE data_set_assignments_by_data_set (
   PRIMARY KEY ((provider_dataset_id, bucket_id), schema_id, cloud_id, version_id)
 );
 
-CREATE TABLE data_set_assignments_by_data_set_buckets (
+CREATE TABLE data_set_assignments_by_data_set_buckets_v2 (
   object_id varchar,
   bucket_id timeuuid,
   rows_count counter,
   PRIMARY KEY (object_id, bucket_id)
 ) WITH comment='Keep track of number of rows in a bucket for provider and dataset id assignments.';
-
-
-CREATE TABLE representation_versions (
-	cloud_id varchar,
-	schema_id varchar,
-	version_id timeuuid,
-	provider_id varchar,
-	persistent boolean,
-	files map<varchar, text>,  /* fileName -> json object: (mime_type, content_md5, content_length, last_modification_date) */
-	creation_date timestamp,
-    dataset_id varchar,
-    mark_deleted boolean,
-	PRIMARY KEY (cloud_id, schema_id, version_id)
-);
 
 CREATE TABLE representation_versions_v2 (
                                             cloud_id varchar,

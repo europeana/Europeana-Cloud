@@ -1,7 +1,7 @@
 CREATE KEYSPACE IF NOT EXISTS ${KEYSPACE} WITH replication = {'class':'SimpleStrategy', 'replication_factor':1};
 USE ${KEYSPACE};
 CREATE TABLE IF NOT EXISTS users(username varchar, password varchar, roles set<text>, PRIMARY KEY (username));
-CREATE TABLE data_set_assignments_by_data_set_buckets (
+CREATE TABLE test_bucket_table (
                                                           object_id varchar,
                                                           bucket_id timeuuid,
                                                           rows_count counter,

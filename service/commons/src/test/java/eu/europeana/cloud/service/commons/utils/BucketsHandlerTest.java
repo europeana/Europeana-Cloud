@@ -26,7 +26,7 @@ class BucketsHandlerTest extends CassandraTestBase {
   @Autowired
   private CassandraConnectionProvider dbService;
 
-  private static final String BUCKETS_TABLE_NAME = "data_set_assignments_by_data_set_buckets";
+  private static final String BUCKETS_TABLE_NAME = "test_bucket_table";
 
   @Test
   void currentBucketShouldBeNull() {

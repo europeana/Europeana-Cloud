@@ -25,7 +25,7 @@ import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
-import static eu.europeana.cloud.service.mcs.persistent.cassandra.CassandraDataSetDAO.DATA_SET_ASSIGNMENTS_BY_DATA_SET_BUCKETS;
+import static eu.europeana.cloud.service.mcs.persistent.cassandra.CassandraDataSetDAO.DATA_SET_ASSIGNMENTS_BY_DATASET_BUCKETS;
 import static eu.europeana.cloud.service.mcs.persistent.cassandra.PersistenceUtils.createProviderDataSetId;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
@@ -619,7 +619,7 @@ class CassandraDataSetServiceTest extends CassandraTestBase {
   private void createDatasetAssignmentBucket() {
     String providerDataSetId = createProviderDataSetId(SAMPLE_PROVIDER_NAME, SAMPLE_DATASET_ID);
     Bucket bucket = new Bucket(providerDataSetId, new com.eaio.uuid.UUID().toString(), 0);
-    bucketsHandler.increaseBucketCount(DATA_SET_ASSIGNMENTS_BY_DATA_SET_BUCKETS, bucket);
+    bucketsHandler.increaseBucketCount(DATA_SET_ASSIGNMENTS_BY_DATASET_BUCKETS, bucket);
   }
 
   private void removeAssignments(DataSet dataSet, List<Representation> assigned) throws DataSetNotExistsException {
@@ -642,7 +642,7 @@ class CassandraDataSetServiceTest extends CassandraTestBase {
 //
   private Bucket getCurrentDataSetAssignmentBucket(String providerId, String datasetId) {
     return bucketsHandler.getCurrentBucket(
-        DATA_SET_ASSIGNMENTS_BY_DATA_SET_BUCKETS, createProviderDataSetId(providerId, datasetId));
+        DATA_SET_ASSIGNMENTS_BY_DATASET_BUCKETS, createProviderDataSetId(providerId, datasetId));
   }
 
 }

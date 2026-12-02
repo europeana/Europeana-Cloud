@@ -27,7 +27,7 @@ public class CassandraDataSetDAO {
 
   public static final int MAX_DATASET_ASSIGNMENTS_BUCKET_COUNT = 100_000;
 
-  public static final String DATA_SET_ASSIGNMENTS_BY_DATA_SET_BUCKETS = "data_set_assignments_by_data_set_buckets";
+  public static final String DATA_SET_ASSIGNMENTS_BY_DATASET_BUCKETS = "data_set_assignments_by_data_set_buckets_v2";
 
   private final CassandraConnectionProvider connectionProvider;
   private PreparedStatement createDataSetStatement;
@@ -100,7 +100,7 @@ public class CassandraDataSetDAO {
 
 
   /**
-   * Inserts new row to the <b><i>data_set_assignments_by_data_set</i></b> table.
+   * Inserts new row to the <b><i>data_set_assignments_by_data_set_v2</i></b> table.
    *
    * @param providerId dataset provider
    * @param dataSetId dataset name
@@ -149,7 +149,7 @@ public class CassandraDataSetDAO {
   }
 
   /**
-   * Deletes row from <b><i>data_set_assignments_by_data_set</i></b> table
+   * Deletes row from <b><i>data_set_assignments_by_data_set_v2</i></b> table
    *
    * @param recordId  cloud identifier
    * @param schema representation name
@@ -262,7 +262,7 @@ public class CassandraDataSetDAO {
 
     addAssignmentStatement = connectionProvider.getSession().prepare(
         "INSERT " +
-            "INTO data_set_assignments_by_data_set (provider_dataset_id, bucket_id, schema_id, cloud_id, version_id, creation_date, mark_deleted) "
+            "INTO data_set_assignments_by_data_set_v2 (provider_dataset_id, bucket_id, schema_id, cloud_id, version_id, creation_date, mark_deleted) "
             +
             "VALUES (?,?,?,?,?,?,?);"
     );
@@ -270,21 +270,21 @@ public class CassandraDataSetDAO {
 
     removeAssignmentStatement = connectionProvider.getSession().prepare(
         "DELETE " +
-            "FROM data_set_assignments_by_data_set " +
+            "FROM data_set_assignments_by_data_set_v2 " +
             "WHERE provider_dataset_id = ? AND bucket_id = ? AND schema_id = ? AND cloud_id = ? AND version_id = ? IF EXISTS;"
     );
 
 
     listDataSetRepresentationsStatement = connectionProvider.getSession().prepare(
         "SELECT cloud_id, schema_id, version_id " +
-            "FROM data_set_assignments_by_data_set " +
+            "FROM data_set_assignments_by_data_set_v2 " +
             "WHERE provider_dataset_id = ? AND bucket_id = ? " +
             "LIMIT ?;"
     );
 
     listExistingDataSetRepresentationsStatement = connectionProvider.getSession().prepare(
             "SELECT cloud_id, schema_id, version_id " +
-                    "FROM data_set_assignments_by_data_set " +
+                    "FROM data_set_assignments_by_data_set_v2 " +
                     "WHERE provider_dataset_id = ? AND bucket_id = ? " +
                     "AND mark_deleted = false " +
                     "LIMIT ? ALLOW FILTERING;"

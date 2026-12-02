@@ -86,12 +86,12 @@ public class CassandraDataSetService implements DataSetService {
       versionId = UUID.fromString(version);
     }
 
-    Bucket bucket = bucketsHandler.getCurrentBucket(DATA_SET_ASSIGNMENTS_BY_DATA_SET_BUCKETS, providerDataSetId);
+    Bucket bucket = bucketsHandler.getCurrentBucket(DATA_SET_ASSIGNMENTS_BY_DATASET_BUCKETS, providerDataSetId);
     // when there is no bucket or bucket rows count is max we should add another bucket
     if (bucket == null || bucket.getRowsCount() >= MAX_DATASET_ASSIGNMENTS_BUCKET_COUNT) {
       bucket = new Bucket(providerDataSetId, createBucket(), 0);
     }
-    bucketsHandler.increaseBucketCount(DATA_SET_ASSIGNMENTS_BY_DATA_SET_BUCKETS, bucket);
+    bucketsHandler.increaseBucketCount(DATA_SET_ASSIGNMENTS_BY_DATASET_BUCKETS, bucket);
 
       dataSetDAO.addAssignment(providerId, dataSetId, bucket.getBucketId(), recordId, schema, now, versionId, markDepublished);
   }
@@ -219,7 +219,7 @@ public class CassandraDataSetService implements DataSetService {
   private ResultSlice<DatasetAssignment> listDataSetAssignments(String providerId, String dataSetId, String nextToken, int limit, boolean existingOnly)
       throws NoHostAvailableException, QueryExecutionException {
     String id = createProviderDataSetId(providerId, dataSetId);
-    return loadPage(id, nextToken, limit, DATA_SET_ASSIGNMENTS_BY_DATA_SET_BUCKETS,
+    return loadPage(id, nextToken, limit, DATA_SET_ASSIGNMENTS_BY_DATASET_BUCKETS,
         (bucket, pagingState, localLimit) ->
             dataSetDAO.getDataSetAssignments(id, bucket.getBucketId(), pagingState, localLimit, existingOnly));
   }
@@ -238,15 +238,15 @@ public class CassandraDataSetService implements DataSetService {
 
     String providerDataSetId = createProviderDataSetId(providerId, dataSetId);
 
-    Bucket bucket = bucketsHandler.getFirstBucket(DATA_SET_ASSIGNMENTS_BY_DATA_SET_BUCKETS, providerDataSetId);
+    Bucket bucket = bucketsHandler.getFirstBucket(DATA_SET_ASSIGNMENTS_BY_DATASET_BUCKETS, providerDataSetId);
 
     while (bucket != null) {
       if (dataSetDAO.removeDatasetAssignment(recordId, schema, versionId, providerDataSetId, bucket)) {
         // remove bucket count
-        bucketsHandler.decreaseBucketCount(DATA_SET_ASSIGNMENTS_BY_DATA_SET_BUCKETS, bucket);
+        bucketsHandler.decreaseBucketCount(DATA_SET_ASSIGNMENTS_BY_DATASET_BUCKETS, bucket);
         return;
       }
-      bucket = bucketsHandler.getNextBucket(DATA_SET_ASSIGNMENTS_BY_DATA_SET_BUCKETS, providerDataSetId, bucket);
+      bucket = bucketsHandler.getNextBucket(DATA_SET_ASSIGNMENTS_BY_DATASET_BUCKETS, providerDataSetId, bucket);
     }
   }
 
