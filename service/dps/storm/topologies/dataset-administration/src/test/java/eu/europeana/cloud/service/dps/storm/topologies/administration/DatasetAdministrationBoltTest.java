@@ -75,7 +75,7 @@ class DatasetAdministrationBoltTest {
     verify(outputCollector, times(1)).emit(Mockito.any(Tuple.class), captor.capture());
     assertThat(captor.getAllValues().size(), is(1));
     List<Values> allValues = captor.getAllValues();
-    assertEmittedTuple(allValues, 3);
+    assertEmittedTuple(allValues, 2);
   }
 
   private void assertEmittedTuple(List<Values> allValues, int expectedParametersSize) {

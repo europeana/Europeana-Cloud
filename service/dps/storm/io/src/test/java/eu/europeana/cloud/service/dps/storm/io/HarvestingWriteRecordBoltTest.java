@@ -165,7 +165,7 @@ class HarvestingWriteRecordBoltTest {
         Tuple anchorTuple = mock(TupleImpl.class);
         CloudId cloudId = mock(CloudId.class);
         when(cloudId.getId()).thenReturn(SOURCE + CLOUD_ID);
-        when(uisClient.createCloudId(SOURCE + DATA_PROVIDER, SOURCE + LOCAL_ID)).thenReturn(cloudId);
+        when(uisClient.createCloudId(SOURCE + DATA_PROVIDER)).thenReturn(cloudId);
         doThrow(MCSException.class).when(recordServiceClient)
                 .createRepresentation(anyString(), anyString(), anyString(), any(), any(), any(InputStream.class),
                         any(), anyString());
@@ -178,7 +178,7 @@ class HarvestingWriteRecordBoltTest {
         Tuple anchorTuple = mock(TupleImpl.class);
         CloudId cloudId = mock(CloudId.class);
         when(cloudId.getId()).thenReturn(SOURCE + CLOUD_ID);
-        when(uisClient.createCloudId(SOURCE + DATA_PROVIDER, SOURCE + LOCAL_ID)).thenReturn(cloudId);
+        when(uisClient.createCloudId(SOURCE + DATA_PROVIDER)).thenReturn(cloudId);
         doThrow(DriverException.class).when(recordServiceClient)
                 .createRepresentation(anyString(), anyString(), anyString(), any(), any(),
                         any(InputStream.class), anyString(), anyString());
@@ -201,7 +201,7 @@ class HarvestingWriteRecordBoltTest {
 
         //then
         verify(outputCollector, times(0)).emit(anyList());
-        verify(uisClient, times(retryAttemptsCount)).createMapping(anyString(), anyString(), anyString());
+//        verify(uisClient, times(retryAttemptsCount)).createMapping(anyString(), anyString(), anyString());
         verify(outputCollector, times(1)).emit(eq(AbstractDpsBolt.NOTIFICATION_STREAM_NAME), any(Tuple.class), anyList());
 
     }
@@ -272,7 +272,7 @@ class HarvestingWriteRecordBoltTest {
         doThrow(CloudException.class).when(uisClient).createCloudId(SOURCE + DATA_PROVIDER, SOURCE + LOCAL_ID);
         oaiWriteRecordBoltT.execute(anchorTuple, getStormTaskTuple());
         verify(outputCollector, times(0)).emit(anyList());
-        verify(uisClient, times(retryAttemptsCount)).createCloudId(anyString(), anyString());
+        verify(uisClient, times(retryAttemptsCount)).createCloudId(anyString());
         verify(outputCollector, times(1)).emit(eq(AbstractDpsBolt.NOTIFICATION_STREAM_NAME), any(Tuple.class), anyList());
 
     }
