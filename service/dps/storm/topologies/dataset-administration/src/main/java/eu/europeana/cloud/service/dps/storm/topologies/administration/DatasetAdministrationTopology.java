@@ -18,7 +18,7 @@ import static eu.europeana.cloud.service.dps.storm.utils.TopologyHelper.*;
 public class DatasetAdministrationTopology {
 
   private static final Properties topologyProperties = new Properties();
-  private static final String TOPOLOGY_PROPERTIES_FILE = "dataset-administration-topology-config.properties";
+  private static final String TOPOLOGY_PROPERTIES_FILE = "dataset_administration-topology-config.properties";
   private static final Logger LOGGER = LoggerFactory.getLogger(DatasetAdministrationTopology.class);
 
   public DatasetAdministrationTopology(String defaultPropertyFile, String providedPropertyFile) {
