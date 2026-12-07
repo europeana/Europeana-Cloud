@@ -154,7 +154,7 @@ class XsltBoltTest {
 
   private HashMap<String, String> prepareStormTaskTupleParameters() {
     HashMap<String, String> parameters = new HashMap<>();
-    parameters.put(PluginParameterKeys.XSLT_URL, "https://metis-core-rest.test.eanadev.org/datasets/xslt/default");
+    parameters.put(PluginParameterKeys.XSLT_URL, "https://metis-core-rest.test.pcss.eanadev.org/datasets/xslt/default");
     parameters.put(PluginParameterKeys.MESSAGE_PROCESSING_START_TIME_IN_MS, "1");
     return parameters;
   }

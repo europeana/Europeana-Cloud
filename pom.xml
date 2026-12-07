@@ -192,7 +192,7 @@
         <!-- -->
         <maven-surefire-plugin.version>3.5.4</maven-surefire-plugin.version>
         <version.guava>33.3.1-jre</version.guava>
-        <version.storm>3.1.0</version.storm>
+        <version.storm>3.2.0</version.storm>
         <version.commons-collections>3.2.2</version.commons-collections>
         <version.bytebuddy>1.18.13</version.bytebuddy>
         <version.wiremock>3.4.2</version.wiremock>
