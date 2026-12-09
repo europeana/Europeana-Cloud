@@ -83,7 +83,9 @@ public class CommonTaskTuple implements Serializable {
     return getParameters().containsKey(parameterKey);
   }
 
-
+  public boolean containsEdm() {
+    return !ifParametersContainsKey(PluginParameterKeys.CONTAINS_NON_EDMS);
+  }
 
   public static CommonTaskTuple fromValues(List<Object> list) {
     return CommonTaskTuple.builder()

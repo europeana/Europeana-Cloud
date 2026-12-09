@@ -24,6 +24,13 @@ public abstract class HarvestedRecordCategorizationBolt extends AbstractDpsBolt 
 
   @Override
   public void execute(Tuple anchorTuple, CommonTaskTuple t) {
+    if (!t.containsEdm()) {
+      LOGGER.info("Record categorization will be skipped. Record contains non EMDs.");
+      pushRecordToNextBolt(anchorTuple, t);
+      outputCollector.ack(anchorTuple);
+      return;
+    }
+
     var categorizationParameters = prepareCategorizationParameters(t);
     LOGGER.info("Starting categorization for {}", categorizationParameters);
     //

@@ -48,12 +48,20 @@ public class HarvestingWriteRecordBolt extends WriteRecordBolt {
   @Override
   protected RecordWriteParams prepareWriteParameters(CommonTaskTuple commonTaskTuple) throws CloudException, MalformedURLException {
     String providerId = commonTaskTuple.getOutputDatasetProvider();
-    String cloudId = getCloudId(providerId);
-    commonTaskTuple.setCloudId(cloudId);
+    String cloudId;
+    if (commonTaskTuple.containsEdm()) {
+      String europeanaId = commonTaskTuple.getParameter(PluginParameterKeys.EUROPEANA_ID);
+      String additionalLocalIdentifier = commonTaskTuple.getParameter(PluginParameterKeys.ADDITIONAL_LOCAL_IDENTIFIER);
+      cloudId = getCloudId(providerId, europeanaId, additionalLocalIdentifier);
+    } else {
+      cloudId = getCloudId(providerId);
+    }
+
     String representationName = commonTaskTuple.getOutputRepresentationName();
     if ((representationName == null || representationName.isEmpty())) {
       representationName = commonTaskTuple.getParameter(PluginParameterKeys.SCHEMA_NAME);
     }
+
       var writeParams = new RecordWriteParams();
       writeParams.setCloudId(cloudId);
       writeParams.setRepresentationName(representationName);
@@ -72,6 +80,27 @@ public class HarvestingWriteRecordBolt extends WriteRecordBolt {
         return RetryableMethodExecutor.executeOnRest(ERROR_MSG_WHILE_CREATING_CLOUD_ID, () ->
                 uisClient.createCloudId(providerId).getId());
     }
+
+  protected String getCloudId(String providerId, String europeanaId, String additionalLocalIdentifier) throws CloudException {
+    String result = createCloudId(providerId, europeanaId);
+
+    if (additionalLocalIdentifier != null) {
+      attachAdditionalLocalIdentifier(additionalLocalIdentifier, result, providerId);
+    }
+    return result;
+  }
+
+  private void attachAdditionalLocalIdentifier(String additionalLocalIdentifier, String cloudId, String providerId)
+          throws CloudException {
+    RetryableMethodExecutor.executeOnRest(ERROR_MSG_WHILE_MAPPING_LOCAL_CLOUD_ID, () ->
+            uisClient.createMapping(cloudId, providerId, additionalLocalIdentifier)
+    );
+  }
+
+  private String createCloudId(String providerId, String europeanaId) throws CloudException {
+    return RetryableMethodExecutor.executeOnRest(ERROR_MSG_WHILE_CREATING_CLOUD_ID, () ->
+            uisClient.createCloudId(providerId, europeanaId).getId());
+  }
 }
 
 

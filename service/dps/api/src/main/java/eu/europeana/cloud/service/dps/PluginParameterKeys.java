@@ -30,6 +30,10 @@ public final class PluginParameterKeys {
   public static final String DATASET_IDS_TO_REDIRECT_FROM = "DATASET_IDS_TO_REDIRECT_FROM";
   public static final String PERFORM_REDIRECTS = "PERFORM_REDIRECTS";
   public static final String DEPUBLICATION_REASON = "DEPUBLICATION_REASON";
+  /**
+   * This is temporary parameter that allows to test harvesting for non EDMs
+   */
+  public static final String CONTAINS_NON_EDMS = "CONTAINS_NON_EDMS";
 
   // ---------  eCloud  -----------
   public static final String CLOUD_ID = "CLOUD_ID";

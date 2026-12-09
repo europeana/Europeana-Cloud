@@ -46,6 +46,10 @@ public class HttpHarvestingBolt extends AbstractDpsBolt {
     try {
       LOGGER.info("Starting http harvesting for url: {}", tuple.getRecordUri());
       harvestRecord(tuple);
+      if (tuple.containsEdm()) {
+        LOGGER.info("Preparing identifiers for record");
+        identifierSupplier.prepareIdentifiers(tuple);
+      }
 
       outputCollector.emit(anchorTuple, tuple.toStormTuple());
       outputCollector.ack(anchorTuple);
@@ -71,7 +75,6 @@ public class HttpHarvestingBolt extends AbstractDpsBolt {
     MetricRegistry.xmlFileSize(topologyName, component, (double) fileContent.length / (1024 * 1024));
     tuple.setFileData(fileContent);
     tuple.addParameter(PluginParameterKeys.OUTPUT_MIME_TYPE, probeMimeType(tuple.getRecordUri(), fileContent));
-    identifierSupplier.prepareIdentifiers(tuple);
   }
 
   private String probeMimeType(String fileUrl, byte[] fileContent) throws IOException {
