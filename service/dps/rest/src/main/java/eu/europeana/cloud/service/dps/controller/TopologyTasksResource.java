@@ -200,7 +200,7 @@ public class TopologyTasksResource {
       @RequestBody final CreateDpsTaskRequest createTaskRequest,
       @PathVariable("topologyName") final String topologyName)
       throws DpsTaskValidationException, AccessDeniedOrTopologyDoesNotExistException {
-    LOGGER.info("Creating task: {}", createTaskRequest);
+    LOGGER.info("Creating task: {} received from: {}", createTaskRequest, httpRequest.getRemoteAddr());
     long taskId = createRandomTaskId();
     MDC.put(TASK_ID_CONTEXT_ATTR, String.valueOf(taskId));
     try {

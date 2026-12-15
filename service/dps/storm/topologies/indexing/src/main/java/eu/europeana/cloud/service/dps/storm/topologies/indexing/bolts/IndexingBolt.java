@@ -104,19 +104,26 @@ public class IndexingBolt extends AbstractDpsBolt {
 
       boolean recordNotSuitableForPublication = false;
         if (!commonTaskTuple.isMarkedAsDepublished()) {
+          LOGGER.info("Indexing record: {}, europeana id: {}", commonTaskTuple.getRecordUri(), europeanaId);
           long indexingStart = System.nanoTime();
         recordNotSuitableForPublication = !indexRecord(commonTaskTuple, database, properties);
           MetricRegistry.indexingLatency(topologyName, component, (System.nanoTime() - indexingStart) / 1e9);
+          LOGGER.info("Indexed record: {}, europeana id: {}, suitable for publication: {}",
+              commonTaskTuple.getRecordUri(), europeanaId, recordNotSuitableForPublication);
       }
         boolean recordShouldBeDeleted = commonTaskTuple.isMarkedAsDepublished() || recordNotSuitableForPublication;
 
       long removeTombstoneOrRecordStart = System.nanoTime();
       if (recordShouldBeDeleted) {
+        LOGGER.info("Removing record: {}, europeana id: {}", commonTaskTuple.getRecordUri(), europeanaId);
         removeIndexedRecord(commonTaskTuple, database, europeanaId);
         MetricRegistry.indexingRemoveIndexRecordLatency(topologyName, component, (System.nanoTime() - removeTombstoneOrRecordStart) / 1e9);
+        LOGGER.info("Removed record: {}, europeana id: {}", commonTaskTuple.getRecordUri(), europeanaId);
       } else{
+        LOGGER.info("Removing tombstone: {}, europeana id: {}", commonTaskTuple.getRecordUri(), europeanaId);
         indexWrapper.getIndexer(database).removeTombstone(europeanaId);
         MetricRegistry.indexingRemoveTombstoneLatency(topologyName, component, (System.nanoTime() - removeTombstoneOrRecordStart) / 1e9);
+        LOGGER.info("Removed tombstone: {}, europeana id: {}", commonTaskTuple.getRecordUri(), europeanaId);
       }
       updateHarvestedRecord(commonTaskTuple, europeanaId, recordShouldBeDeleted);
       if (recordNotSuitableForPublication) {
