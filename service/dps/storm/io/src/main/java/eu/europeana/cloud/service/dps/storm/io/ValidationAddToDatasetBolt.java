@@ -30,6 +30,5 @@ public class ValidationAddToDatasetBolt extends AddToDatasetBolt{
   @Override
   protected void emitSuccessfulResult(Tuple anchorTuple, CommonTaskTuple commonTaskTuple) {
     outputCollector.emit(anchorTuple, commonTaskTuple.toStormTuple());
-    outputCollector.ack(anchorTuple);
   }
 }

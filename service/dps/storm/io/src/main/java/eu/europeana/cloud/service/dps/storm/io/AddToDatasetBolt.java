@@ -69,6 +69,7 @@ public class AddToDatasetBolt extends AbstractDpsBolt {
     dataSetServiceClient.assignRepresentationVersionToDataset(commonTaskTuple.getOutputDatasetProvider(),commonTaskTuple.getOutputDatasetId(),
         cloudId,DPS_REPRESENTATION_NAME,version);
     emitSuccessfulResult(anchorTuple, commonTaskTuple);
+    outputCollector.ack(anchorTuple);
   }
 
   protected void emitSuccessfulResult(Tuple anchorTuple, CommonTaskTuple commonTaskTuple) {
