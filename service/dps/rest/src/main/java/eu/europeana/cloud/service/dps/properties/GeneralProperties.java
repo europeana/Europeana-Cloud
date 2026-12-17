@@ -9,7 +9,6 @@ public class GeneralProperties {
 
   private String fileServerLocationInternal;
   private String fileServerLocationExternal;
-  private String mcsLocationExternal;
   private String mcsLocationInternal;
   private String uisLocationInternal;
 }
