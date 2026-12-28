@@ -1,8 +1,10 @@
 package eu.europeana.cloud.service.dps.storm.topologies.media.service;
 
+import com.amazonaws.auth.AWSStaticCredentialsProvider;
 import com.amazonaws.auth.BasicAWSCredentials;
+import com.amazonaws.client.builder.AwsClientBuilder;
 import com.amazonaws.services.s3.AmazonS3;
-import com.amazonaws.services.s3.AmazonS3Client;
+import com.amazonaws.services.s3.AmazonS3ClientBuilder;
 import com.amazonaws.services.s3.model.ObjectMetadata;
 import com.amazonaws.services.s3.model.PutObjectResult;
 import jakarta.annotation.PostConstruct;
@@ -29,10 +31,17 @@ public class AmazonClient implements Serializable {
   void init() {
     synchronized (LOCK) {
       if (amazonS3 == null) {
-        amazonS3 = new AmazonS3Client(new BasicAWSCredentials(
-            awsAccessKey,
-            awsSecretKey));
-        amazonS3.setEndpoint(awsEndPoint);
+        BasicAWSCredentials credentials = new BasicAWSCredentials(
+                awsAccessKey,
+                awsSecretKey);
+
+        amazonS3 = AmazonS3ClientBuilder.standard()
+                .withCredentials(new AWSStaticCredentialsProvider(credentials))
+                .withEndpointConfiguration(new AwsClientBuilder.EndpointConfiguration(
+                        awsEndPoint,
+                        "us"))
+                .withPathStyleAccessEnabled(true)
+                .build();
       }
     }
   }
