@@ -1,6 +1,6 @@
-maxIdentifiersCount=100
-harvestingTasksDir=/var/www/http_harvest
-server.servlet.context-path=/services
+maxIdentifiersCount=
+harvestingTasksDir=
+server.servlet.context-path=
 
 #### Cassandra settings #####
 cassandra.aas.keyspace=
@@ -29,7 +29,7 @@ topology.nameList=
 
 
 #### General settings ####
-general.appId=
-general.machineLocation=
-general.mcsLocation=
-general.uisLocation=
+general.fileServerLocationInternal=
+general.fileServerLocationExternal=
+general.mcsLocationInternal=
+general.uisLocationInternal=

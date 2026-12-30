@@ -52,7 +52,7 @@ public class ValidationTopology {
             .addValidationAddToDatasetBolt()
             .addBolt(DUPLICATES_DETECTOR_BOLT, new DuplicatedRecordsProcessorBolt(
                     createCassandraProperties(topologyProperties),
-                    topologyProperties.getProperty(MCS_URL),
+                            topologyProperties.getProperty(MCS_URL_INTERNAL),
                     topologyProperties.getProperty(TOPOLOGY_USER_NAME),
                     topologyProperties.getProperty(TOPOLOGY_USER_PASSWORD)), DUPLICATES_BOLT_PARALLEL,
                 DUPLICATES_BOLT_NUMBER_OF_TASKS, CLOUD_ID_TUPLE_FIELD)

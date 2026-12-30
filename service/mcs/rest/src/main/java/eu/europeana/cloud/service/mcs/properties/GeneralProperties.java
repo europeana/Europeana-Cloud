@@ -7,5 +7,6 @@ import lombok.Setter;
 @Getter
 public class GeneralProperties {
 
-  private String uisLocation;
+  private String mcsLocationExternal;
+  private String uisLocationInternal;
 }

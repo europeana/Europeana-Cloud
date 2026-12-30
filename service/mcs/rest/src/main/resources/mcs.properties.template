@@ -24,4 +24,5 @@ s3.user=
 s3.password=
 
 #### General settings ####
-general.uisLocation=
+general.uisLocationInternal=
+general.mcsLocationExternal=

@@ -40,7 +40,7 @@ public final class IndexingTopology {
             .addBolt(INDEXING_BOLT, new IndexingBolt(
                     createCassandraProperties(topologyProperties),
                     indexingProperties,
-                    topologyProperties.getProperty(UIS_URL),
+                    topologyProperties.getProperty(UIS_URL_INTERNAL),
                     topologyProperties.getProperty(TOPOLOGY_USER_NAME),
                     topologyProperties.getProperty(TOPOLOGY_USER_PASSWORD)
             ), INDEXING_BOLT_PARALLEL, INDEXING_BOLT_NUMBER_OF_TASKS)
