@@ -76,7 +76,7 @@ public class ECloudTopologyPipeline {
   public ECloudTopologyPipeline addAddToDatasetBolt() {
     AddToDatasetBolt writeRecordBolt = new AddToDatasetBolt(
         createCassandraProperties(topologyProperties),
-        topologyProperties.getProperty(MCS_URL),
+        topologyProperties.getProperty(MCS_URL_INTERNAL),
         topologyProperties.getProperty(TOPOLOGY_USER_NAME),
         topologyProperties.getProperty(TOPOLOGY_USER_PASSWORD)
     );
@@ -92,7 +92,7 @@ public class ECloudTopologyPipeline {
   public ECloudTopologyPipeline addValidationAddToDatasetBolt() {
     ValidationAddToDatasetBolt bolt = new ValidationAddToDatasetBolt(
         createCassandraProperties(topologyProperties),
-        topologyProperties.getProperty(MCS_URL),
+        topologyProperties.getProperty(MCS_URL_INTERNAL),
         topologyProperties.getProperty(TOPOLOGY_USER_NAME),
         topologyProperties.getProperty(TOPOLOGY_USER_PASSWORD)
     );

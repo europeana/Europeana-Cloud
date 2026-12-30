@@ -59,7 +59,8 @@ public final class TopologyPropertiesValidator {
 
   private static void validateDatasetAdministrationTopology(Properties properties) {
     validateCommonProps(properties);
-    validateRequired(properties, MCS_URL);
+    validateRequired(properties, UIS_URL_INTERNAL);
+    validateRequired(properties, MCS_URL_INTERNAL);
   }
 
   private static void validateHarvestingTopology(Properties properties) {

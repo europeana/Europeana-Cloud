@@ -52,7 +52,7 @@ public class DatasetAdministrationTopology {
     return new ECloudTopologyPipeline(TopologiesNames.DATASET_ADMINISTRATION_TOPOLOGY, topologyProperties)
             .addReadFileBolt().addBolt(DATASET_ADMINISTRATION_BOLT,
                     new DatasetAdministrationBolt(createCassandraProperties(topologyProperties),
-                            topologyProperties.getProperty(UIS_URL),
+                            topologyProperties.getProperty(UIS_URL_INTERNAL),
                             topologyProperties.getProperty(TOPOLOGY_USER_NAME),
                             topologyProperties.getProperty(TOPOLOGY_USER_PASSWORD)), DUMMY_BOLT_PARALLEL,
                     DUMMY_BOLT_NUMBER_OF_TASKS)

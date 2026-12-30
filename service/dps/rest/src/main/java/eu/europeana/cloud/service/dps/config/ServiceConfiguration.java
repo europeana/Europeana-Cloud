@@ -325,14 +325,6 @@ public class ServiceConfiguration implements WebMvcConfigurer, AsyncConfigurer {
   }
 
   @Bean
-  public RevisionServiceClient revisionServiceClient() {
-    return new RevisionServiceClient(
-        mcsLocation(),
-        topologyProperties().getUser(),
-        topologyProperties().getPassword());
-  }
-
-  @Bean
   public RetryAspect retryAspect() {
     return new RetryAspect();
   }

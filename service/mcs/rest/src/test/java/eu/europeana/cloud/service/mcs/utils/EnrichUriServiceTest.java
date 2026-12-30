@@ -4,7 +4,6 @@ import eu.europeana.cloud.common.model.DataSet;
 import eu.europeana.cloud.common.model.File;
 import eu.europeana.cloud.common.model.Record;
 import eu.europeana.cloud.common.model.Representation;
-import eu.europeana.cloud.common.response.RepresentationRevisionResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -133,30 +132,7 @@ class EnrichUriServiceTest {
     ));
   }
 
-  @Test
-  void shouldEnrichRepresentationRevisionResponse() {
-    // given
-    RepresentationRevisionResponse response =
-            mock(RepresentationRevisionResponse.class);
-
-    when(response.getCloudId()).thenReturn("cloud123");
-    when(response.getRepresentationName()).thenReturn("representation1");
-    when(response.getVersion()).thenReturn("v1");
-    when(response.getFiles()).thenReturn(null);
-
-    // when
-    enrichUriService.enrich(request, response);
-
-    // then
-    verify(response).setRepresentationVersionUri(argThat(uri ->
-            isExternalUri(uri) &&
-                    uri.getPath().contains("cloud123") &&
-                    uri.getPath().contains("representation1") &&
-                    uri.getPath().contains("v1")
-    ));
-  }
-
-  @Test
+    @Test
   void shouldEnrichRecordRepresentations() {
     // given
     eu.europeana.cloud.common.model.Record record = mock(Record.class);

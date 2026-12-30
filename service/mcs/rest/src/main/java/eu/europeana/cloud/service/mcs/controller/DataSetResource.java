@@ -16,7 +16,6 @@ import eu.europeana.cloud.service.mcs.exception.AccessDeniedOrObjectDoesNotExist
 import eu.europeana.cloud.service.mcs.exception.DataSetDeletionException;
 import eu.europeana.cloud.service.mcs.exception.DataSetNotExistsException;
 import eu.europeana.cloud.service.mcs.exception.RepresentationNotExistsException;
-import eu.europeana.cloud.service.mcs.utils.DataSetPermissionsVerifier;
 import eu.europeana.cloud.service.mcs.utils.EnrichUriService;
 import eu.europeana.cloud.service.mcs.utils.ParamUtil;
 import eu.europeana.cloud.service.mcs.utils.RepresentationsListWrapper;
@@ -164,7 +163,7 @@ public class DataSetResource {
                                                              (providerId, dataSetId, cloudId, representationName);
 
     for (Representation representationVersion : representations) {
-      EnrichUriUtil.enrich(request, representationVersion);
+      enrichUriService.enrich(request, representationVersion);
     }
 
     return new RepresentationsListWrapper(representations);
